@@ -1,0 +1,25 @@
+# Cambia sebastianrigar90 por tu usuario de GitHub (minúsculas en la imagen).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/sebastianrigar90/devops-app.git
+    targetRevision: main
+    path: charts/devops-app
+    helm:
+      valueFiles:
+        - values.yaml
+        - values-staging.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devops-lab
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

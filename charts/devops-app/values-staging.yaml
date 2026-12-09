@@ -1,4 +1,4 @@
 # Override del entorno staging. El job de CI actualiza image.tag.
 replicaCount: 1
 image:
-  tag: fc9ac6d6d64cefe6aee26c243522d299050a7c10
+  tag: eeea70e50debb109340ebd12c644f8a6f751c47d

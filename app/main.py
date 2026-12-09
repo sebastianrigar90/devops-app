@@ -5,8 +5,7 @@ app = FastAPI(title="devops-app", version="1.0.0")
 
 @app.get("/")
 def root() -> dict[str, str]:
-    #return {"message": "devops-app funcionando"}
-    return {"message": "devops-app v0.2 desplegada via GitOps"}
+    return {"message": "devops-app v0.3 cambio de prueba"}
 
 
 @app.get("/healthz")
